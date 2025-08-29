@@ -1,0 +1,66 @@
+# Azure Workload Identity configuration for ACR
+# This example shows how to use Azure Workload Identity for secure ACR access
+
+# Global settings
+global:
+  namespace: default
+  secretType: kubernetes.io/dockerconfigjson
+
+# Azure Container Registry configurations with Workload Identity
+registries:
+  # Production ACR with Workload Identity
+  acr-prod:
+    enabled: true
+    namespace: production
+    secretName: acr-prod-secret
+    username: "00000000-0000-0000-0000-000000000000"  # Client ID for Workload Identity
+    password: ""  # Empty for Workload Identity
+    email: "devops@your-company.com"
+    registry: "your-prod-acr.azurecr.io"
+    
+  # Staging ACR with Workload Identity
+  acr-staging:
+    enabled: true
+    namespace: staging
+    secretName: acr-staging-secret
+    username: "00000000-0000-0000-0000-000000000000"  # Client ID for Workload Identity
+    password: ""  # Empty for Workload Identity
+    email: "devops@your-company.com"
+    registry: "your-staging-acr.azurecr.io"
+    
+  # Development ACR with Workload Identity
+  acr-dev:
+    enabled: true
+    namespace: development
+    secretName: acr-dev-secret
+    username: "00000000-0000-0000-0000-000000000000"  # Client ID for Workload Identity
+    password: ""  # Empty for Workload Identity
+    email: "devops@your-company.com"
+    registry: "your-dev-acr.azurecr.io"
+
+# Labels for Azure Workload Identity
+labels:
+  app: registry-config-secrets
+  provider: azure
+  type: acr
+  auth-method: workload-identity
+  managed-by: helm
+
+# Annotations for Azure Workload Identity
+annotations:
+  description: "Azure Container Registry secrets with Workload Identity"
+  managed-by: helm
+  provider: azure
+  type: acr
+  auth-method: workload-identity
+
+# RBAC configuration for Azure Workload Identity
+rbac:
+  enabled: true
+  serviceAccount:
+    create: true
+    name: "acr-workload-identity"
+    annotations:
+      azure.workload.identity/client-id: "00000000-0000-0000-0000-000000000000"
+      azure.workload.identity/tenant-id: "00000000-0000-0000-0000-000000000000"
+      azure.workload.identity/service-account-token-expiration: "86400"

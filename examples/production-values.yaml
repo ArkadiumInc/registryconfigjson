@@ -1,0 +1,73 @@
+# Production configuration example for registry-config-secrets
+# This file demonstrates how to configure multiple registries for production use
+
+# Global settings
+global:
+  namespace: production
+  secretType: kubernetes.io/dockerconfigjson
+
+# Registry configurations
+registries:
+  # Docker Hub for public images
+  docker-hub:
+    enabled: true
+    namespace: production
+    secretName: docker-hub-secret
+    username: "{{ .Values.dockerHub.username }}"
+    password: "{{ .Values.dockerHub.password }}"
+    email: "{{ .Values.dockerHub.email }}"
+    registry: "https://index.docker.io/v1/"
+    
+  # Azure Container Registry for private images
+  azure-acr:
+    enabled: true
+    namespace: production
+    secretName: azure-acr-secret
+    username: "{{ .Values.azureAcr.username }}"
+    password: "{{ .Values.azureAcr.password }}"
+    email: "{{ .Values.azureAcr.email }}"
+    registry: "{{ .Values.azureAcr.registry }}"
+    
+  # AWS ECR for AWS-specific images
+  aws-ecr:
+    enabled: true
+    namespace: production
+    secretName: aws-ecr-secret
+    username: "AWS"
+    password: "{{ .Values.awsEcr.token }}"
+    email: "{{ .Values.awsEcr.email }}"
+    registry: "{{ .Values.awsEcr.registry }}"
+    
+  # Custom private registry
+  custom-registry:
+    enabled: true
+    namespace: production
+    secretName: custom-registry-secret
+    username: "{{ .Values.customRegistry.username }}"
+    password: "{{ .Values.customRegistry.password }}"
+    email: "{{ .Values.customRegistry.email }}"
+    registry: "{{ .Values.customRegistry.registry }}"
+
+# Labels for production environment
+labels:
+  app: registry-config-secrets
+  environment: production
+  team: devops
+  managed-by: helm
+
+# Annotations for production
+annotations:
+  description: "Production Docker registry authentication secrets"
+  managed-by: helm
+  environment: production
+  last-updated: "{{ .Release.Time }}"
+
+# RBAC configuration for production
+rbac:
+  enabled: true
+  serviceAccount:
+    create: true
+    name: "registry-config-secrets-prod"
+    annotations:
+      eks.amazonaws.com/role-arn: "arn:aws:iam::123456789012:role/prod-registry-access"
+      description: "Service account for registry secrets management"

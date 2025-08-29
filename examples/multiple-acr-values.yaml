@@ -1,0 +1,83 @@
+# Configuration for multiple Azure Container Registries
+# This example shows how to configure several ACR instances
+
+# Global settings
+global:
+  namespace: default
+  secretType: kubernetes.io/dockerconfigjson
+
+# Multiple Azure Container Registry configurations
+registries:
+  # Production ACR
+  acr-production:
+    enabled: true
+    namespace: production
+    secretName: acr-production-secret
+    username: "your-acr-production-username"
+    password: "your-acr-production-password"
+    email: "devops@your-company.com"
+    registry: "your-production-acr.azurecr.io"
+    
+  # Staging ACR
+  acr-staging:
+    enabled: true
+    namespace: staging
+    secretName: acr-staging-secret
+    username: "your-acr-staging-username"
+    password: "your-acr-staging-password"
+    email: "devops@your-company.com"
+    registry: "your-staging-acr.azurecr.io"
+    
+  # Development ACR
+  acr-development:
+    enabled: true
+    namespace: development
+    secretName: acr-development-secret
+    username: "your-acr-dev-username"
+    password: "your-acr-dev-password"
+    email: "devops@your-company.com"
+    registry: "your-dev-acr.azurecr.io"
+    
+  # Shared ACR for common images
+  acr-shared:
+    enabled: true
+    namespace: shared
+    secretName: acr-shared-secret
+    username: "your-acr-shared-username"
+    password: "your-acr-shared-password"
+    email: "devops@your-company.com"
+    registry: "your-shared-acr.azurecr.io"
+    
+  # Legacy ACR (if needed)
+  acr-legacy:
+    enabled: false  # Disabled by default
+    namespace: legacy
+    secretName: acr-legacy-secret
+    username: "your-acr-legacy-username"
+    password: "your-acr-legacy-password"
+    email: "devops@your-company.com"
+    registry: "your-legacy-acr.azurecr.io"
+
+# Labels for Azure registries
+labels:
+  app: registry-config-secrets
+  provider: azure
+  type: acr
+  managed-by: helm
+
+# Annotations for Azure registries
+annotations:
+  description: "Azure Container Registry authentication secrets"
+  managed-by: helm
+  provider: azure
+  type: acr
+
+# RBAC configuration for Azure
+rbac:
+  enabled: true
+  serviceAccount:
+    create: true
+    name: "acr-registry-secrets"
+    annotations:
+      azure.workload.identity/client-id: "your-workload-identity-client-id"
+      azure.workload.identity/tenant-id: "your-tenant-id"

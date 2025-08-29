@@ -1,0 +1,44 @@
+# Development configuration example for registry-config-secrets
+# This file demonstrates a simpler setup for development environments
+
+# Global settings
+global:
+  namespace: development
+  secretType: kubernetes.io/dockerconfigjson
+
+# Registry configurations - only essential registries for development
+registries:
+  # Docker Hub for public images
+  docker-hub:
+    enabled: true
+    namespace: development
+    secretName: docker-hub-secret
+    username: "dev-dockerhub-user"
+    password: "dev-dockerhub-password"
+    email: "dev@example.com"
+    registry: "https://index.docker.io/v1/"
+    
+  # Development Azure Container Registry
+  azure-acr-dev:
+    enabled: true
+    namespace: development
+    secretName: azure-acr-dev-secret
+    username: "dev-acr-username"
+    password: "dev-acr-password"
+    email: "dev@example.com"
+    registry: "devregistry.azurecr.io"
+
+# Simple labels for development
+labels:
+  app: registry-config-secrets
+  environment: development
+  team: dev
+
+# Basic annotations
+annotations:
+  description: "Development Docker registry authentication secrets"
+  environment: development
+
+# No RBAC for development (simpler setup)
+rbac:
+  enabled: false
